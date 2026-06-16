@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard – Fortune Secondary School</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="stylesheet" href="./css/admin.css" />
+</head>
+
+<body>
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- ==================== LOGIN PAGE ==================== -->
+    <div id="loginPage" class="login-page">
+        <div class="login-bg-anim">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="login-card">
+            <div class="login-logo-wrap">
+                <img src="./images/logo.png" alt="Fortune SS Logo"
+                    onerror="this.style.display='none';document.querySelector('.login-emoji').style.display='block'" />
+                <div class="login-emoji" style="display:none;font-size:3rem">🏫</div>
+            </div>
+            <h1>Fortune SS</h1>
+            <p class="login-sub">Admin Portal · Secure Access Only</p>
+            <form class="login-form" onsubmit="doLogin(event)">
+                <div class="input-wrap">
+                    <span class="inp-icon">📧</span>
+                    <input type="email" id="username" placeholder="Admin Email" required />
+                </div>
+                <div class="input-wrap">
+                    <span class="inp-icon">🔒</span>
+                    <input type="password" id="password" placeholder="Password" autocomplete="current-password"
+                        required />
+                </div>
+                <div class="login-error" id="loginError">❌ Invalid credentials. Please try again.</div>
+                <button type="submit" class="login-btn" id="loginBtn">
+                    <span class="btn-text">🔐 Sign In</span>
+                    <span class="btn-spinner" style="display:none">⏳</span>
+                </button>
+            </form>
+            <p class="login-footer">Fortune Secondary School Namayingo &copy; 2026</p>
+        </div>
+    </div>
+
+    <!-- ==================== DASHBOARD ==================== -->
+    <div id="dashboard" style="display:none">
+
+        <!-- Sidebar Overlay (Mobile) -->
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <img src="./images/logo.png" alt="Logo" class="sb-logo-img" onerror="this.style.display='none';document.getElementById('sb-fallback-icon').style.display='block'" />
+                <span id="sb-fallback-icon" class="sb-icon" style="display:none">🏫</span>
+                <div>
+                    <div class="sb-school">Fortune SS</div>
+                    <div class="sb-role" id="adminShowName">Admin Panel</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="sb-link active" data-tab="analytics" onclick="switchTab('analytics',this)">
+                    <span>📊</span> Analytics
+                </a>
+                <a href="#" class="sb-link" data-tab="announcements" onclick="switchTab('announcements',this)">
+                    <span>📢</span> Announcements
+                </a>
+                <a href="#" class="sb-link" data-tab="messages" onclick="switchTab('messages',this)">
+                    <span>💬</span> Messages
+                    <span class="sb-badge" id="msgBadge">0</span>
+                </a>
+                <a href="#" class="sb-link" data-tab="testimonials" onclick="switchTab('testimonials',this)">
+                    <span>⭐</span> Testimonials
+                </a>
+                <a href="#" class="sb-link" data-tab="gallery" onclick="switchTab('gallery',this)">
+                    <span>🖼️</span> Gallery
+                </a>
+                <a href="#" class="sb-link" data-tab="staff" onclick="switchTab('staff',this)">
+                    <span>👥</span> Staff
+                </a>
+                <div class="sb-section-header">🏫 School Management</div>
+                <a href="#" class="sb-link" data-tab="sms_students" onclick="switchTab('sms_students',this)">
+                    <span>👨‍🎓</span> Students
+                </a>
+                <a href="#" class="sb-link" data-tab="sms_classes" onclick="switchTab('sms_classes',this)">
+                    <span>🏛️</span> Classes
+                </a>
+                <a href="#" class="sb-link" data-tab="sms_subjects" onclick="switchTab('sms_subjects',this)">
+                    <span>📚</span> Subjects
+                </a>
+                <a href="#" class="sb-link" data-tab="sms_exams" onclick="switchTab('sms_exams',this)">
+                    <span>📝</span> Exams & Marks
+                </a>
+                <a href="#" class="sb-link" data-tab="sms_fees" onclick="switchTab('sms_fees',this)">
+                    <span>💰</span> Fees
+                    <span class="sb-badge" id="feesBadge" style="background:#ef4444">0</span>
+                </a>
+                <a href="#" class="sb-link" data-tab="sms_attendance" onclick="switchTab('sms_attendance',this)">
+                    <span>📋</span> Attendance
+                </a>
+                <a href="#" class="sb-link" data-tab="sms_timetable" onclick="switchTab('sms_timetable',this)">
+                    <span>🗓️</span> Timetable
+                </a>
+                <a href="#" class="sb-link" data-tab="sms_reports" onclick="switchTab('sms_reports',this)">
+                    <span>📊</span> Reports
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="index.html" class="sb-link" target="_blank"><span>🌐</span> View Website</a>
+                <a href="#" class="sb-link sb-logout" onclick="doLogout()"><span>🚪</span> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="dash-main">
+            <!-- Top Bar -->
+            <header class="dash-topbar">
+                <button class="hamburger-sb" onclick="toggleSidebar()">☰</button>
+                <div class="topbar-title" id="topbarTitle">📊 Analytics Overview</div>
+                
+                <div class="topbar-actions">
+                    <a href="index.html" class="action-btn" target="_blank" title="View Website">🌐 <span class="hide-mobile">Website</span></a>
+                    <button class="action-btn" id="themeToggle" onclick="toggleDarkMode()" title="Toggle Dark Mode">🌓</button>
+                </div>
+
+                <div class="topbar-admin">
+                    <div class="admin-avatar">👨‍💼</div>
+                    <div class="admin-info">
+                        <div class="admin-name" id="adminShowNameTop">Administrator</div>
+                        <div class="admin-status" id="adminStatusDisplay">● Online</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ===== TAB: ANALYTICS ===== -->
+            <section class="tab-panel active" id="tab-analytics">
+                <div class="panel-header">
+                    <h2>📊 Analytics Overview</h2>
+                    <p>Real-time school website statistics</p>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="stat-card card-blue">
+                        <div class="stat-icon">👁️</div>
+                        <div class="stat-body">
+                            <div class="stat-num" id="visitorCount">—</div>
+                            <div class="stat-label">Total Visitors</div>
+                        </div>
+                        <div class="stat-trend">📈</div>
+                    </div>
+                    <div class="stat-card card-green">
+                        <div class="stat-icon">💬</div>
+                        <div class="stat-body">
+                            <div class="stat-num" id="msgCount">—</div>
+                            <div class="stat-label">Messages Received</div>
+                        </div>
+                        <div class="stat-trend">📩</div>
+                    </div>
+                    <div class="stat-card card-gold">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-body">
+                            <div class="stat-num" id="testimonialCount">—</div>
+                            <div class="stat-label">Testimonials</div>
+                        </div>
+                        <div class="stat-trend">✨</div>
+                    </div>
+                    <div class="stat-card card-purple">
+                        <div class="stat-icon">🖼️</div>
+                        <div class="stat-body">
+                            <div class="stat-num" id="galleryCount">—</div>
+                            <div class="stat-label">Gallery Images</div>
+                        </div>
+                        <div class="stat-trend">📸</div>
+                    </div>
+                    <div class="stat-card card-red">
+                        <div class="stat-icon">📢</div>
+                        <div class="stat-body">
+                            <div class="stat-num" id="annCount">—</div>
+                            <div class="stat-label">Announcements</div>
+                        </div>
+                        <div class="stat-trend">🔔</div>
+                    </div>
+                    <div class="stat-card card-teal">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-body">
+                            <div class="stat-num" id="apptCount">—</div>
+                            <div class="stat-label">Bookings</div>
+                        </div>
+                        <div class="stat-trend">🗓️</div>
+                    </div>
+                    <!-- New SMS Stats Cards -->
+                    <div class="stat-card card-gold" style="--c: var(--gold)">
+                        <div class="stat-icon">👨‍🎓</div>
+                        <div class="stat-body">
+                            <div class="stat-num" id="totalStudentsStat">—</div>
+                            <div class="stat-label">Total Students</div>
+                        </div>
+                        <div class="stat-trend">📚</div>
+                    </div>
+                    <div class="stat-card card-green" style="--c: var(--green)">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-body">
+                            <div class="stat-num" id="totalFeesStat">—</div>
+                            <div class="stat-label">Fees Collected</div>
+                        </div>
+                        <div class="stat-trend">💸</div>
+                    </div>
+                </div>
+
+                <div class="analytics-charts">
+                    <div class="chart-card">
+                        <h3>📬 Recent Activity</h3>
+                        <div id="activityLog" class="activity-log">
+                            <div class="activity-empty">Loading recent activity…</div>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>📌 Quick Actions</h3>
+                        <div class="quick-actions">
+                            <button class="qa-btn"
+                                onclick="switchTab('announcements',document.querySelector('[data-tab=announcements]'))">📢
+                                Post Announcement</button>
+                            <button class="qa-btn"
+                                onclick="switchTab('testimonials',document.querySelector('[data-tab=testimonials]'))">⭐
+                                Add Testimonial</button>
+                            <button class="qa-btn"
+                                onclick="switchTab('gallery',document.querySelector('[data-tab=gallery]'))">🖼️ Upload
+                                Image</button>
+                            <button class="qa-btn"
+                                onclick="switchTab('messages',document.querySelector('[data-tab=messages]'))">💬 View
+                                Messages</button>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>🆕 Recent Admissions</h3>
+                        <div id="recentAdmissionsList" class="activity-log">
+                            <div class="activity-empty">No recent admissions.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== TAB: ANNOUNCEMENTS ===== -->
+            <section class="tab-panel" id="tab-announcements">
+                <div class="panel-header">
+                    <h2>📢 Announcements</h2>
+                    <p>Post and manage school announcements</p>
+                </div>
+
+                <div class="admin-section">
+                    <h3>✏️ Post New Announcement</h3>
+                    <form onsubmit="postAnnouncement(event)" class="admin-form">
+                        <div class="form-row">
+                            <div class="form-group full">
+                                <label for="annTitle">Title *</label>
+                                <input type="text" id="annTitle" placeholder="e.g. Term 2 Begins on 10th May 2026"
+                                    required />
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full">
+                                <label for="annBody">Message *</label>
+                                <textarea id="annBody" placeholder="Announcement details..." required></textarea>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="annType">Type</label>
+                                <select id="annType">
+                                    <option value="INFO">📢 Info</option>
+                                    <option value="EVENT">📅 Event</option>
+                                    <option value="REMINDER">🔔 Reminder</option>
+                                    <option value="HOLIDAY">🗓️ Holiday</option>
+                                    <option value="URGENT">🔴 Urgent</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="annExpiry">Expiry Date (optional)</label>
+                                <input type="date" id="annExpiry" />
+                            </div>
+                            <div class="form-group" style="display:flex;align-items:flex-end;">
+                                <button type="submit" class="btn-primary-admin">✅ Post Announcement</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="admin-section">
+                    <h3>📋 Manage Announcements</h3>
+                    <div class="ann-list" id="adminAnnList">
+                        <div class="empty-state">
+                            <div class="icon">📭</div>
+                            <p>No announcements yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== TAB: MESSAGES ===== -->
+            <section class="tab-panel" id="tab-messages">
+                <div class="panel-header">
+                    <h2>💬 Messages & Bookings</h2>
+                    <p>All contact form submissions and appointment requests</p>
+                </div>
+                <div class="admin-section">
+                    <div class="msg-tabs">
+                        <button class="msg-tab active" onclick="showMsgTab('feedback',this)">📩 Feedback</button>
+                        <button class="msg-tab" onclick="showMsgTab('appointments',this)">📅 Appointments</button>
+                    </div>
+                    <div id="feedbackList" class="msg-table-wrap">
+                        <div class="empty-state">
+                            <div class="icon">📭</div>
+                            <p>No messages yet.</p>
+                        </div>
+                    </div>
+                    <div id="appointmentsList" class="msg-table-wrap" style="display:none">
+                        <div class="empty-state">
+                            <div class="icon">📭</div>
+                            <p>No appointments yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== TAB: TESTIMONIALS ===== -->
+            <section class="tab-panel" id="tab-testimonials">
+                <div class="panel-header">
+                    <h2>⭐ Testimonials</h2>
+                    <p>Manage student and parent testimonials</p>
+                </div>
+
+                <div class="admin-section">
+                    <h3 id="testFormTitle">➕ Add Testimonial</h3>
+                    <form onsubmit="saveTestimonial(event)" class="admin-form" id="testimonialForm">
+                        <input type="hidden" id="testEditId" />
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="testName">Name *</label>
+                                <input type="text" id="testName" placeholder="e.g. Lwande Daysray" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="testRole">Role *</label>
+                                <select id="testRole">
+                                    <option value="Student">Student</option>
+                                    <option value="Parent">Parent</option>
+                                    <option value="Alumni">Alumni</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="testClass">Class / Year</label>
+                                <input type="text" id="testClass" placeholder="e.g. S.4 / 2025" />
+                            </div>
+                        </div>
+                        <div class="form-group full">
+                            <label for="testQuote">Testimonial *</label>
+                            <textarea id="testQuote" placeholder="Their testimonial..." required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="testRating">Rating</label>
+                                <select id="testRating">
+                                    <option value="5">⭐⭐⭐⭐⭐ 5 Stars</option>
+                                    <option value="4">⭐⭐⭐⭐ 4 Stars</option>
+                                    <option value="3">⭐⭐⭐ 3 Stars</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="display:flex;align-items:flex-end;gap:10px;">
+                                <button type="submit" class="btn-primary-admin">💾 Save Testimonial</button>
+                                <button type="button" class="btn-cancel-admin" id="cancelTestEdit" style="display:none"
+                                    onclick="cancelTestEdit()">✕ Cancel</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="admin-section">
+                    <h3>📋 All Testimonials</h3>
+                    <div id="testimonialList" class="testimonial-admin-list">
+                        <div class="empty-state">
+                            <div class="icon">⭐</div>
+                            <p>No testimonials yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== TAB: GALLERY ===== -->
+            <section class="tab-panel" id="tab-gallery">
+                <div class="panel-header">
+                    <h2>🖼️ Gallery Management</h2>
+                    <p>Upload, manage and delete gallery images</p>
+                </div>
+
+                <div class="admin-section">
+                    <h3>📤 Upload New Image</h3>
+                    <form onsubmit="uploadGalleryImage(event)" class="admin-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="galCaption">Caption *</label>
+                                <input type="text" id="galCaption" placeholder="e.g. Science Lab Session" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="galCategory">Category *</label>
+                                <select id="galCategory">
+                                    <option value="campus">Campus</option>
+                                    <option value="labs">Laboratories</option>
+                                    <option value="playground">Playground</option>
+                                    <option value="sports">Sports</option>
+                                    <option value="events">Events</option>
+                                    <option value="graduation">Graduation</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group full">
+                            <label for="galFile">Image File *</label>
+                            <div class="file-drop-zone" id="fileDropZone"
+                                onclick="document.getElementById('galFile').click()">
+                                <div class="drop-icon">📁</div>
+                                <p>Click to select or drag & drop an image</p>
+                                <span id="fileNameDisplay">No file selected</span>
+                            </div>
+                            <input type="file" id="galFile" accept="image/*" style="display:none"
+                                onchange="handleFileSelect(this)" required />
+                        </div>
+                        <div class="upload-progress" id="uploadProgress" style="display:none">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <span id="progressText">0%</span>
+                        </div>
+                        <button type="submit" class="btn-primary-admin" id="uploadBtn">📤 Upload Image</button>
+                    </form>
+                </div>
+
+                <div class="admin-section">
+                    <h3>🖼️ Gallery Images</h3>
+                    <div id="galleryAdminGrid" class="gallery-admin-grid">
+                        <div class="empty-state">
+                            <div class="icon">🖼️</div>
+                            <p>No images uploaded yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== TAB: STAFF ===== -->
+            <section class="tab-panel" id="tab-staff">
+                <div class="panel-header">
+                    <h2>👥 Important Staff</h2>
+                    <p>Manage and view key school staff members</p>
+                </div>
+                <div class="admin-section">
+                    <h3>👥 Current Important Staff</h3>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;margin-top:20px;">
+                        
+                        <div style="background:var(--bg-lighter);border-radius:12px;padding:20px;text-align:center;border:1px solid rgba(255,255,255,0.05)">
+                            <img src="images/staff/staff1_real.jpg" alt="Staff Member 1" style="width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:15px;border:3px solid var(--gold)">
+                            <h3 style="margin-bottom:5px">Madam Naturumaya Emima</h3>
+                            <div style="color:var(--gold);font-size:0.9rem;margin-bottom:10px">Deputy Headteacher</div>
+                        </div>
+
+                        <div style="background:var(--bg-lighter);border-radius:12px;padding:20px;text-align:center;border:1px solid rgba(255,255,255,0.05)">
+                            <img src="images/staff/staff2_real.jpg" alt="Staff Member 2" style="width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:15px;border:3px solid var(--gold)">
+                            <h3 style="margin-bottom:5px">Mr. Weremito James</h3>
+                            <div style="color:var(--gold);font-size:0.9rem;margin-bottom:10px">Headteacher</div>
+                        </div>
+
+                        <div style="background:var(--bg-lighter);border-radius:12px;padding:20px;text-align:center;border:1px solid rgba(255,255,255,0.05)">
+                            <img src="images/staff/staff3_real.jpg" alt="Staff Member 3" style="width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:15px;border:3px solid var(--gold)">
+                            <h3 style="margin-bottom:5px">ICT Administrator</h3>
+                            <div style="color:var(--gold);font-size:0.9rem;margin-bottom:10px">Technology Dept</div>
+                        </div>
+
+                        <div style="background:var(--bg-lighter);border-radius:12px;padding:20px;text-align:center;border:1px solid rgba(255,255,255,0.05)">
+                            <img src="images/uploads/5346027763242045610_121.jpg" alt="Head of Examinations" style="width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:15px;border:3px solid var(--gold)">
+                            <h3 style="margin-bottom:5px">Mr. Jjumba Brian</h3>
+                            <div style="color:var(--gold);font-size:0.9rem;margin-bottom:10px">Head of Examinations</div>
+                        </div>
+
+                        <div style="background:var(--bg-lighter);border-radius:12px;padding:20px;text-align:center;border:1px solid rgba(255,255,255,0.05)">
+                            <img src="images/uploads/5361645784748723169_121.jpg" alt="Director of Academics" style="width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:15px;border:3px solid var(--gold)">
+                            <h3 style="margin-bottom:5px">Dr. Kigozi Peter</h3>
+                            <div style="color:var(--gold);font-size:0.9rem;margin-bottom:10px">Director of Academics</div>
+                        </div>
+
+                        <div style="background:var(--bg-lighter);border-radius:12px;padding:20px;text-align:center;border:1px solid rgba(255,255,255,0.05)">
+                            <img src="images/uploads/5395801198637552743_121.jpg" alt="Senior Accounts Clerk" style="width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:15px;border:3px solid var(--gold)">
+                            <h3 style="margin-bottom:5px">Madam Nakasiita Jane</h3>
+                            <div style="color:var(--gold);font-size:0.9rem;margin-bottom:10px">Senior Accounts Clerk</div>
+                        </div>
+
+                        <div style="background:var(--bg-lighter);border-radius:12px;padding:20px;text-align:center;border:1px solid rgba(255,255,255,0.05)">
+                            <img src="images/uploads/5269568347416759728_121.jpg" alt="Dean of Students" style="width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:15px;border:3px solid var(--gold)">
+                            <h3 style="margin-bottom:5px">Rev. Ssenyonga Paul</h3>
+                            <div style="color:var(--gold);font-size:0.9rem;margin-bottom:10px">Dean of Students</div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+        </div><!-- /dash-main -->
+
+        <!-- ============================================================ -->
+        <!-- =================== SCHOOL MANAGEMENT SYSTEM =============== -->
+        <!-- ============================================================ -->
+
+        <!-- ===== TAB: STUDENTS ===== -->
+        <section class="tab-panel" id="tab-sms_students">
+            <div class="panel-header">
+                <h2>👨‍🎓 Student Registry</h2>
+                <p>Enroll families and manage all student records from S.1 to S.6</p>
+            </div>
+            <!-- Enroll Form -->
+            <div class="sms-card">
+                <div class="sms-card-header">
+                    <h3 id="studentFormTitle">➕ Enroll New Student</h3>
+                    <button class="btn-cancel-admin" id="cancelStudentEdit" style="display:none" onclick="cancelStudentEdit()">✕ Cancel Edit</button>
+                </div>
+                <form class="admin-form" onsubmit="saveStudent(event)" id="studentForm">
+                    <input type="hidden" id="studentEditId"/>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="stuFirstName">First Name *</label>
+                            <input type="text" id="stuFirstName" placeholder="e.g. Lwande" required/>
+                        </div>
+                        <div class="form-group">
+                            <label for="stuLastName">Last Name *</label>
+                            <input type="text" id="stuLastName" placeholder="e.g. Daysray" required/>
+                        </div>
+                        <div class="form-group">
+                            <label for="stuGender">Gender *</label>
+                            <select id="stuGender" required>
+                                <option value="">Select...</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="stuDOB">Date of Birth *</label>
+                            <input type="date" id="stuDOB" required/>
+                        </div>
+                        <div class="form-group">
+                            <label for="stuClass">Class *</label>
+                            <select id="stuClass" required>
+                                <option value="">Select Class...</option>
+                                <option value="S.1">S.1 (Senior One)</option>
+                                <option value="S.2">S.2 (Senior Two)</option>
+                                <option value="S.3">S.3 (Senior Three)</option>
+                                <option value="S.4">S.4 (Senior Four)</option>
+                                <option value="S.5">S.5 (Senior Five)</option>
+                                <option value="S.6">S.6 (Senior Six)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="stuStream">Stream</label>
+                            <input type="text" id="stuStream" placeholder="e.g. East / West / A"/>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="stuAdmNo">Admission Number *</label>
+                            <input type="text" id="stuAdmNo" placeholder="e.g. FSS/2026/001" required/>
+                        </div>
+                        <div class="form-group">
+                            <label for="stuEnrollYear">Year Enrolled *</label>
+                            <input type="number" id="stuEnrollYear" placeholder="2026" min="2000" max="2100" required/>
+                        </div>
+                        <div class="form-group">
+                            <label for="stuNationality">Nationality</label>
+                            <input type="text" id="stuNationality" placeholder="Ugandan" value="Ugandan"/>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="stuReligion">Religion</label>
+                            <input type="text" id="stuReligion" placeholder="e.g. Christian"/>
+                        </div>
+                        <div class="form-group">
+                            <label for="stuDistrict">Home District</label>
+                            <input type="text" id="stuDistrict" placeholder="e.g. Namayingo"/>
+                        </div>
+                        <div class="form-group">
+                            <label for="stuBlood">Blood Group</label>
+                            <select id="stuBlood">
+                                <option value="">Unknown</option>
+                                <option>A+</option><option>A-</option>
+                                <option>B+</option><option>B-</option>
+                                <option>O+</option><option>O-</option>
+                                <option>AB+</option><option>AB-</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="sms-section-label">👨‍👩‍👦 Guardian / Parent Information</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="stuGuardName">Guardian Name *</label>
+                            <input type="text" id="stuGuardName" placeholder="e.g. Mr. Okello Robert" required/>
+                        </div>
+                        <div class="form-group">
+                            <label for="stuGuardPhone">Guardian Phone *</label>
+                            <input type="tel" id="stuGuardPhone" placeholder="e.g. 0700123456" required/>
+                        </div>
+                        <div class="form-group">
+                            <label for="stuGuardRelation">Relationship</label>
+                            <select id="stuGuardRelation">
+                                <option value="Father">Father</option>
+                                <option value="Mother">Mother</option>
+                                <option value="Guardian">Guardian</option>
+                                <option value="Uncle">Uncle</option>
+                                <option value="Aunt">Aunt</option>
+                                <option value="Sibling">Sibling</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="stuGuardEmail">Guardian Email</label>
+                            <input type="email" id="stuGuardEmail" placeholder="parent@email.com"/>
+                        </div>
+                        <div class="form-group">
+                            <label for="stuGuardAddress">Guardian Address</label>
+                            <input type="text" id="stuGuardAddress" placeholder="Village / Town"/>
+                        </div>
+                        <div class="form-group">
+                            <label for="stuStatus">Status</label>
+                            <select id="stuStatus">
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                                <option value="Graduated">Graduated</option>
+                                <option value="Transferred">Transferred</option>
+                                <option value="Dropped">Dropped</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="stuMedical">Medical Notes</label>
+                            <input type="text" id="stuMedical" placeholder="Any allergies or conditions…"/>
+                        </div>
+                        <div class="form-group" style="display:flex;align-items:flex-end;">
+                            <button type="submit" class="btn-primary-admin">💾 Save Student</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <!-- Search & Filter -->
+            <div class="sms-card">
+                <div class="sms-card-header">
+                    <h3>📋 All Students</h3>
+                    <div class="sms-search-bar">
+                        <input type="text" id="stuSearch" placeholder="🔍 Search by name or adm no…" oninput="filterStudents()"/>
+                        <select id="stuFilterClass" onchange="filterStudents()">
+                            <option value="">All Classes</option>
+                            <option>S.1</option><option>S.2</option><option>S.3</option>
+                            <option>S.4</option><option>S.5</option><option>S.6</option>
+                        </select>
+                        <select id="stuFilterStatus" onchange="filterStudents()">
+                            <option value="">All Status</option>
+                            <option>Active</option><option>Inactive</option>
+                            <option>Graduated</option><option>Transferred</option><option>Dropped</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="sms-stats-mini" id="studentStats"></div>
+                <div id="studentsList" class="sms-table-wrap">
+                    <div class="empty-state"><div class="icon">👨‍🎓</div><p>No students enrolled yet.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TAB: CLASSES ===== -->
+        <section class="tab-panel" id="tab-sms_classes">
+            <div class="panel-header">
+                <h2>🏛️ Classes & Streams</h2>
+                <p>Manage class divisions, streams, and class teachers</p>
+            </div>
+            <div class="sms-card">
+                <h3 id="classFormTitle">➕ Add Class / Stream</h3>
+                <form class="admin-form" onsubmit="saveClass(event)" id="classForm">
+                    <input type="hidden" id="classEditId"/>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clsLevel">Level *</label>
+                            <select id="clsLevel" required>
+                                <option value="">Select…</option>
+                                <option value="S.1">S.1</option><option value="S.2">S.2</option>
+                                <option value="S.3">S.3</option><option value="S.4">S.4</option>
+                                <option value="S.5">S.5</option><option value="S.6">S.6</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="clsStream">Stream Name *</label>
+                            <input type="text" id="clsStream" placeholder="e.g. East / West / A / B" required/>
+                        </div>
+                        <div class="form-group">
+                            <label for="clsTeacher">Class Teacher</label>
+                            <input type="text" id="clsTeacher" placeholder="e.g. Mr. Weremito James"/>
+                        </div>
+                        <div class="form-group">
+                            <label for="clsCapacity">Capacity</label>
+                            <input type="number" id="clsCapacity" placeholder="45" min="1"/>
+                        </div>
+                        <div class="form-group">
+                            <label for="clsRoom">Classroom</label>
+                            <input type="text" id="clsRoom" placeholder="e.g. Block A Room 3"/>
+                        </div>
+                        <div class="form-group" style="display:flex;align-items:flex-end;">
+                            <button type="submit" class="btn-primary-admin">💾 Save Class</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="sms-card">
+                <h3>📋 All Classes</h3>
+                <div id="classesList" class="sms-table-wrap">
+                    <div class="empty-state"><div class="icon">🏛️</div><p>No classes created yet.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TAB: SUBJECTS ===== -->
+        <section class="tab-panel" id="tab-sms_subjects">
+            <div class="panel-header">
+                <h2>📚 Subjects</h2>
+                <p>Define subjects taught at each level and assign teachers</p>
+            </div>
+            <div class="sms-card">
+                <h3>➕ Add Subject</h3>
+                <form class="admin-form" onsubmit="saveSubject(event)" id="subjectForm">
+                    <input type="hidden" id="subEditId"/>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="subName">Subject Name *</label>
+                            <input type="text" id="subName" placeholder="e.g. Mathematics" required/>
+                        </div>
+                        <div class="form-group">
+                            <label for="subCode">Subject Code</label>
+                            <input type="text" id="subCode" placeholder="e.g. MATH"/>
+                        </div>
+                        <div class="form-group">
+                            <label for="subCategory">Category</label>
+                            <select id="subCategory">
+                                <option value="Core">Core</option>
+                                <option value="Elective">Elective</option>
+                                <option value="Co-curricular">Co-curricular</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="subTeacher">Subject Teacher</label>
+                            <input type="text" id="subTeacher" placeholder="e.g. Mr. Kigozi Peter"/>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label>Applies to Levels (tick all) *</label>
+                            <div class="sms-checkbox-row">
+                                <label><input type="checkbox" name="subLevels" value="S.1"/> S.1</label>
+                                <label><input type="checkbox" name="subLevels" value="S.2"/> S.2</label>
+                                <label><input type="checkbox" name="subLevels" value="S.3"/> S.3</label>
+                                <label><input type="checkbox" name="subLevels" value="S.4"/> S.4</label>
+                                <label><input type="checkbox" name="subLevels" value="S.5"/> S.5</label>
+                                <label><input type="checkbox" name="subLevels" value="S.6"/> S.6</label>
+                            </div>
+                        </div>
+                        <div class="form-group" style="display:flex;align-items:flex-end;">
+                            <button type="submit" class="btn-primary-admin">💾 Save Subject</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="sms-card">
+                <h3>📋 All Subjects</h3>
+                <div id="subjectsList" class="sms-table-wrap">
+                    <div class="empty-state"><div class="icon">📚</div><p>No subjects added yet.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TAB: EXAMS & MARKS ===== -->
+        <section class="tab-panel" id="tab-sms_exams">
+            <div class="panel-header">
+                <h2>📝 Exams & Marks</h2>
+                <p>Enter and manage student marks per term, per class</p>
+            </div>
+            <!-- Mark Entry Controls -->
+            <div class="sms-card">
+                <h3>🎯 Select Class & Exam</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="examClass">Class *</label>
+                        <select id="examClass" onchange="loadMarkSheet()">
+                            <option value="">Select Class...</option>
+                            <option>S.1</option><option>S.2</option><option>S.3</option>
+                            <option>S.4</option><option>S.5</option><option>S.6</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="examStream">Stream</label>
+                        <input type="text" id="examStream" placeholder="e.g. East" oninput="loadMarkSheet()"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="examTerm">Term *</label>
+                        <select id="examTerm" onchange="loadMarkSheet()">
+                            <option value="">Select Term...</option>
+                            <option value="1">Term 1</option>
+                            <option value="2">Term 2</option>
+                            <option value="3">Term 3</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="examType">Exam Type</label>
+                        <select id="examType" onchange="loadMarkSheet()">
+                            <option value="End-of-Term">End-of-Term</option>
+                            <option value="Midterm">Midterm</option>
+                            <option value="Mock">Mock Exam</option>
+                            <option value="BOT">Beginning of Term</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="examYear">Year</label>
+                        <input type="number" id="examYear" value="2026" min="2020" max="2100" oninput="loadMarkSheet()"/>
+                    </div>
+                    <div class="form-group" style="display:flex;align-items:flex-end;">
+                        <button class="btn-primary-admin" onclick="loadMarkSheet()">📊 Load Sheet</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Mark Sheet -->
+            <div class="sms-card" id="markSheetContainer" style="display:none">
+                <div class="sms-card-header">
+                    <h3 id="markSheetTitle">📋 Mark Sheet</h3>
+                    <button class="btn-primary-admin" onclick="saveAllMarks()">💾 Save All Marks</button>
+                </div>
+                <div id="markSheetGrid" class="mark-grid-wrap"></div>
+            </div>
+            <!-- Recent Marks Records -->
+            <div class="sms-card">
+                <h3>📋 Recent Exam Records</h3>
+                <div id="examRecordsList" class="sms-table-wrap">
+                    <div class="empty-state"><div class="icon">📝</div><p>No exam records yet.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TAB: FEES ===== -->
+        <section class="tab-panel" id="tab-sms_fees">
+            <div class="panel-header">
+                <h2>💰 Fee Management</h2>
+                <p>Record payments, track outstanding balances, and manage bursaries</p>
+            </div>
+            <!-- Fee Structure Card -->
+            <div class="sms-card">
+                <div class="sms-card-header">
+                    <h3>📐 Fee Structure (per term)</h3>
+                    <button class="btn-primary-admin" onclick="saveFeeStructure()">💾 Save Structure</button>
+                </div>
+                <div class="fee-structure-grid">
+                    <div class="fee-level-card">
+                        <div class="fee-level-label">S.1 – S.2</div>
+                        <div class="form-group"><label>Tuition (UGX)</label><input type="number" id="feeS1" placeholder="350000" class="fee-input"/></div>
+                        <div class="form-group"><label>Board & Lodge</label><input type="number" id="feeBoardS1" placeholder="200000" class="fee-input"/></div>
+                        <div class="form-group"><label>Other Levies</label><input type="number" id="feeLevyS1" placeholder="50000" class="fee-input"/></div>
+                    </div>
+                    <div class="fee-level-card">
+                        <div class="fee-level-label">S.3 – S.4</div>
+                        <div class="form-group"><label>Tuition (UGX)</label><input type="number" id="feeS3" placeholder="400000" class="fee-input"/></div>
+                        <div class="form-group"><label>Board & Lodge</label><input type="number" id="feeBoardS3" placeholder="200000" class="fee-input"/></div>
+                        <div class="form-group"><label>Other Levies</label><input type="number" id="feeLevyS3" placeholder="50000" class="fee-input"/></div>
+                    </div>
+                    <div class="fee-level-card">
+                        <div class="fee-level-label">S.5 – S.6</div>
+                        <div class="form-group"><label>Tuition (UGX)</label><input type="number" id="feeS5" placeholder="500000" class="fee-input"/></div>
+                        <div class="form-group"><label>Board & Lodge</label><input type="number" id="feeBoardS5" placeholder="200000" class="fee-input"/></div>
+                        <div class="form-group"><label>Other Levies</label><input type="number" id="feeLevyS5" placeholder="50000" class="fee-input"/></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Record Payment -->
+            <div class="sms-card">
+                <h3>💳 Record Payment</h3>
+                <form class="admin-form" onsubmit="recordPayment(event)" id="feeForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="feeStudentSearch">Student (Adm No / Name) *</label>
+                            <input type="text" id="feeStudentSearch" placeholder="Type to search…" oninput="searchStudentForFee()" autocomplete="off" required/>
+                            <div id="feeStudentDropdown" class="student-dropdown"></div>
+                            <input type="hidden" id="feeStudentId"/>
+                            <input type="hidden" id="feeStudentName"/>
+                        </div>
+                        <div class="form-group">
+                            <label for="feeTerm">Term *</label>
+                            <select id="feeTerm" required>
+                                <option value="1">Term 1</option>
+                                <option value="2">Term 2</option>
+                                <option value="3">Term 3</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="feeYear">Year *</label>
+                            <input type="number" id="feeYear" value="2026" min="2020" max="2100" required/>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="feeAmount">Amount Paid (UGX) *</label>
+                            <input type="number" id="feeAmount" placeholder="350000" min="0" required/>
+                        </div>
+                        <div class="form-group">
+                            <label for="feeMethod">Payment Method</label>
+                            <select id="feeMethod">
+                                <option>Cash</option>
+                                <option>Mobile Money</option>
+                                <option>Bank Transfer</option>
+                                <option>Cheque</option>
+                                <option>Bursary</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="feeReceipt">Receipt / Ref No.</label>
+                            <input type="text" id="feeReceipt" placeholder="RCP-001"/>
+                        </div>
+                        <div class="form-group">
+                            <label for="feeType">Fee Type</label>
+                            <select id="feeType">
+                                <option value="Tuition">Tuition</option>
+                                <option value="Board">Board & Lodge</option>
+                                <option value="Levy">Levies</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="display:flex;align-items:flex-end;">
+                            <button type="submit" class="btn-primary-admin">✅ Record Payment</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <!-- Fee Ledger -->
+            <div class="sms-card">
+                <div class="sms-card-header">
+                    <h3>📊 Fee Ledger</h3>
+                    <div class="sms-search-bar">
+                        <input type="text" id="feeLedgerSearch" placeholder="🔍 Search student…" oninput="filterFeeLedger()"/>
+                        <select id="feeLedgerTerm" onchange="filterFeeLedger()">
+                            <option value="">All Terms</option>
+                            <option value="1">Term 1</option>
+                            <option value="2">Term 2</option>
+                            <option value="3">Term 3</option>
+                        </select>
+                        <select id="feeLedgerYear" onchange="filterFeeLedger()">
+                            <option value="2026">2026</option>
+                            <option value="2025">2025</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="feeSummaryCards" class="fee-summary-cards"></div>
+                <div id="feeLedgerList" class="sms-table-wrap">
+                    <div class="empty-state"><div class="icon">💰</div><p>No payments recorded yet.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TAB: ATTENDANCE ===== -->
+        <section class="tab-panel" id="tab-sms_attendance">
+            <div class="panel-header">
+                <h2>📋 Attendance Register</h2>
+                <p>Mark daily attendance and view attendance summaries</p>
+            </div>
+            <div class="sms-card">
+                <h3>📅 Mark Attendance</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="attClass">Class *</label>
+                        <select id="attClass" onchange="loadAttendanceSheet()">
+                            <option value="">Select Class...</option>
+                            <option>S.1</option><option>S.2</option><option>S.3</option>
+                            <option>S.4</option><option>S.5</option><option>S.6</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="attDate">Date *</label>
+                        <input type="date" id="attDate" onchange="loadAttendanceSheet()"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="attSession">Session</label>
+                        <select id="attSession" onchange="loadAttendanceSheet()">
+                            <option value="Morning">Morning</option>
+                            <option value="Afternoon">Afternoon</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="display:flex;align-items:flex-end;">
+                        <button class="btn-primary-admin" onclick="loadAttendanceSheet()">📋 Load Register</button>
+                    </div>
+                </div>
+            </div>
+            <div class="sms-card" id="attendanceRegisterCard" style="display:none">
+                <div class="sms-card-header">
+                    <h3 id="attRegisterTitle">Attendance Register</h3>
+                    <div>
+                        <button class="btn-cancel-admin" onclick="markAllPresent()">✅ Mark All Present</button>
+                        <button class="btn-primary-admin" onclick="saveAttendance()" style="margin-left:8px">💾 Save Attendance</button>
+                    </div>
+                </div>
+                <div id="attendanceGrid" class="attendance-grid"></div>
+            </div>
+            <!-- Attendance Summary -->
+            <div class="sms-card">
+                <div class="sms-card-header">
+                    <h3>📊 Attendance Summary</h3>
+                    <div class="sms-search-bar">
+                        <select id="attSumClass" onchange="loadAttendanceSummary()">
+                            <option value="">All Classes</option>
+                            <option>S.1</option><option>S.2</option><option>S.3</option>
+                            <option>S.4</option><option>S.5</option><option>S.6</option>
+                        </select>
+                        <input type="month" id="attSumMonth" onchange="loadAttendanceSummary()"/>
+                    </div>
+                </div>
+                <div id="attendanceSummary" class="sms-table-wrap">
+                    <div class="empty-state"><div class="icon">📋</div><p>Select a class to view summary.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TAB: TIMETABLE ===== -->
+        <section class="tab-panel" id="tab-sms_timetable">
+            <div class="panel-header">
+                <h2>🗓️ Timetable</h2>
+                <p>Set and view class timetables for each level</p>
+            </div>
+            <div class="sms-card">
+                <div class="sms-card-header">
+                    <h3>➕ Add Timetable Entry</h3>
+                </div>
+                <form class="admin-form" onsubmit="saveTimetableEntry(event)" id="timetableForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ttClass">Class *</label>
+                            <select id="ttClass" required>
+                                <option value="">Select…</option>
+                                <option>S.1</option><option>S.2</option><option>S.3</option>
+                                <option>S.4</option><option>S.5</option><option>S.6</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ttDay">Day *</label>
+                            <select id="ttDay" required>
+                                <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+                                <option>Thursday</option><option>Friday</option><option>Saturday</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ttPeriod">Period *</label>
+                            <select id="ttPeriod" required>
+                                <option>Period 1 (7:30–8:30)</option>
+                                <option>Period 2 (8:30–9:30)</option>
+                                <option>Period 3 (9:30–10:30)</option>
+                                <option>Break (10:30–11:00)</option>
+                                <option>Period 4 (11:00–12:00)</option>
+                                <option>Period 5 (12:00–13:00)</option>
+                                <option>Lunch (13:00–14:00)</option>
+                                <option>Period 6 (14:00–15:00)</option>
+                                <option>Period 7 (15:00–16:00)</option>
+                                <option>Period 8 (16:00–17:00)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ttSubject">Subject *</label>
+                            <input type="text" id="ttSubject" placeholder="e.g. Mathematics" required/>
+                        </div>
+                        <div class="form-group">
+                            <label for="ttTeacher">Teacher</label>
+                            <input type="text" id="ttTeacher" placeholder="e.g. Mr. Kigozi"/>
+                        </div>
+                        <div class="form-group">
+                            <label for="ttRoom">Room</label>
+                            <input type="text" id="ttRoom" placeholder="e.g. Lab 1"/>
+                        </div>
+                        <div class="form-group" style="display:flex;align-items:flex-end;">
+                            <button type="submit" class="btn-primary-admin">💾 Add Entry</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="sms-card">
+                <div class="sms-card-header">
+                    <h3>📅 View Timetable</h3>
+                    <select id="ttViewClass" onchange="renderTimetable()">
+                        <option value="">Select Class…</option>
+                        <option>S.1</option><option>S.2</option><option>S.3</option>
+                        <option>S.4</option><option>S.5</option><option>S.6</option>
+                    </select>
+                </div>
+                <div id="timetableGrid" class="timetable-grid-wrap">
+                    <div class="empty-state"><div class="icon">🗓️</div><p>Select a class to view its timetable.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TAB: REPORTS ===== -->
+        <section class="tab-panel" id="tab-sms_reports">
+            <div class="panel-header">
+                <h2>📊 Reports & Report Cards</h2>
+                <p>Generate student report cards, class summaries, and school statistics</p>
+            </div>
+            <!-- School Stats -->
+            <div class="sms-stat-grid" id="schoolStatsGrid">
+                <div class="sms-stat-box" style="--c:#6366f1">
+                    <div class="ssb-icon">👨‍🎓</div>
+                    <div class="ssb-num" id="statTotalStudents">—</div>
+                    <div class="ssb-label">Total Students</div>
+                </div>
+                <div class="sms-stat-box" style="--c:#10b981">
+                    <div class="ssb-icon">♀️</div>
+                    <div class="ssb-num" id="statFemale">—</div>
+                    <div class="ssb-label">Female</div>
+                </div>
+                <div class="sms-stat-box" style="--c:#3b82f6">
+                    <div class="ssb-icon">♂️</div>
+                    <div class="ssb-num" id="statMale">—</div>
+                    <div class="ssb-label">Male</div>
+                </div>
+                <div class="sms-stat-box" style="--c:#f59e0b">
+                    <div class="ssb-icon">💰</div>
+                    <div class="ssb-num" id="statFeeCollected">—</div>
+                    <div class="ssb-label">Fees Collected (UGX)</div>
+                </div>
+                <div class="sms-stat-box" style="--c:#ef4444">
+                    <div class="ssb-icon">⚠️</div>
+                    <div class="ssb-num" id="statFeePending">—</div>
+                    <div class="ssb-label">Defaulters</div>
+                </div>
+                <div class="sms-stat-box" style="--c:#8b5cf6">
+                    <div class="ssb-icon">🏛️</div>
+                    <div class="ssb-num" id="statClasses">—</div>
+                    <div class="ssb-label">Classes</div>
+                </div>
+            </div>
+            <!-- Enrollment Per Class -->
+            <div class="sms-card">
+                <h3>📈 Enrollment Per Class</h3>
+                <div id="enrollmentPerClass" class="enroll-chart"></div>
+            </div>
+            <!-- Report Card Generator -->
+            <div class="sms-card">
+                <h3>🖨️ Generate Report Card</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="rcStudentSearch">Student (Adm No / Name)</label>
+                        <input type="text" id="rcStudentSearch" placeholder="Type to search…" oninput="searchStudentForRC()" autocomplete="off"/>
+                        <div id="rcStudentDropdown" class="student-dropdown"></div>
+                        <input type="hidden" id="rcStudentId"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="rcTerm">Term</label>
+                        <select id="rcTerm">
+                            <option value="1">Term 1</option>
+                            <option value="2">Term 2</option>
+                            <option value="3">Term 3</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="rcYear">Year</label>
+                        <input type="number" id="rcYear" value="2026" min="2020" max="2100"/>
+                    </div>
+                    <div class="form-group" style="display:flex;align-items:flex-end;gap:8px;">
+                        <button class="btn-primary-admin" onclick="generateReportCard()">📄 Generate</button>
+                        <button class="btn-cancel-admin" onclick="printReportCard()">🖨️ Print</button>
+                    </div>
+                </div>
+                <!-- Report Card Output -->
+                <div id="reportCardOutput" style="display:none;margin-top:20px">
+                    <div class="report-card" id="reportCardPrintable">
+                        <div class="rc-header">
+                            <img src="./images/logo.png" alt="Logo" class="rc-logo" onerror="this.style.display='none'"/>
+                            <div class="rc-school-info">
+                                <h2>FORTUNE SECONDARY SCHOOL NAMAYINGO</h2>
+                                <p>P.O. Box 101, Namayingo, Uganda &bull; Tel: +256 700 000 000</p>
+                                <p class="rc-motto">Motto: "NOW OR NEVER"</p>
+                            </div>
+                        </div>
+                        <div class="rc-title-bar">STUDENT PROGRESS REPORT</div>
+                        <div class="rc-bio-grid" id="rcBioGrid"></div>
+                        <table class="rc-marks-table" id="rcMarksTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Subject</th>
+                                    <th>Bot</th>
+                                    <th>Mid</th>
+                                    <th>EOT</th>
+                                    <th>Total</th>
+                                    <th>Grade</th>
+                                    <th>Remark</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rcMarksBody"></tbody>
+                        </table>
+                        <div class="rc-totals" id="rcTotals"></div>
+                        <div class="rc-comments">
+                            <div class="rc-comment-block">
+                                <div class="rc-comment-label">Class Teacher's Comment:</div>
+                                <div class="rc-comment-line" id="rcTeacherComment" contenteditable="true">Keep up the good work.</div>
+                            </div>
+                            <div class="rc-comment-block">
+                                <div class="rc-comment-label">Head Teacher's Comment:</div>
+                                <div class="rc-comment-line" id="rcHtComment" contenteditable="true">Well done. Aim higher next term.</div>
+                            </div>
+                        </div>
+                        <div class="rc-signatures">
+                            <div class="rc-sig">
+                                <div class="rc-sig-line"></div>
+                                <div>Class Teacher</div>
+                            </div>
+                            <div class="rc-sig">
+                                <div class="rc-sig-line"></div>
+                                <div>Head Teacher</div>
+                            </div>
+                            <div class="rc-sig">
+                                <div class="rc-sig-line"></div>
+                                <div>Parent/Guardian</div>
+                            </div>
+                        </div>
+                        <div class="rc-footer">Next Term Begins: <strong id="rcNextTerm">—</strong> &bull; School Re-opens: <strong id="rcReopens">—</strong></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </div><!-- /dashboard -->
+
+    <!-- Edit Announcement Modal -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal">
+            <h3>✏️ Edit Announcement</h3>
+            <input type="hidden" id="editId" />
+            <div class="form-group" style="margin-bottom:14px;">
+                <label for="editTitle">Title</label>
+                <input type="text" id="editTitle" />
+            </div>
+            <div class="form-group" style="margin-bottom:14px;">
+                <label for="editBody">Message</label>
+                <textarea id="editBody" style="min-height:80px;"></textarea>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+                <div class="form-group">
+                    <label for="editType">Type</label>
+                    <select id="editType">
+                        <option value="INFO">📢 Info</option>
+                        <option value="EVENT">📅 Event</option>
+                        <option value="REMINDER">🔔 Reminder</option>
+                        <option value="HOLIDAY">🗓️ Holiday</option>
+                        <option value="URGENT">🔴 Urgent</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editExpiry">Expiry Date</label>
+                    <input type="date" id="editExpiry" />
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+                <button class="btn-save" onclick="saveEdit()">💾 Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Firebase Compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+    <script src="./js/firebase-config.js"></script>
+    <script src="./js/school-management.js"></script>
+    <script src="./js/admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,100 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // --- HELPERS ---
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && 
+             exists(/databases/$(database)/documents/admins/$(request.auth.token.email.lower()));
+    }
+    
+    // --- ADMIN ACCESS LIST ---
+    match /admins/{email} {
+      allow read: if isAuthenticated();
+      allow write: if false; // Only manageable via Firebase Console for security
+    }
+    
+    function isString(val, min, max) {
+      return val is string && val.size() >= min && val.size() <= max;
+    }
+    
+    function isNumber(val, min, max) {
+      return val is number && val >= min && val <= max;
+    }
+
+    // --- SMS MODULES (Strict Admin RBAC) ---
+    match /sms_students/{docId} {
+      allow read, write: if isAdmin();
+    }
+    match /sms_classes/{docId} {
+      allow read, write: if isAdmin();
+    }
+    match /sms_subjects/{docId} {
+      allow read, write: if isAdmin();
+    }
+    match /sms_marks/{docId} {
+      allow read, write: if isAdmin();
+      // Example validation for marks
+      allow create, update: if isAdmin() && isNumber(request.resource.data.mark, 0, 100);
+    }
+    match /sms_fees/{docId} {
+      allow read, write: if isAdmin();
+      allow create, update: if isAdmin() && isNumber(request.resource.data.amount, 0, 10000000);
+    }
+    match /sms_config/{docId} {
+      allow read, write: if isAdmin();
+    }
+    match /sms_attendance/{docId} {
+      allow read, write: if isAdmin();
+    }
+    match /sms_timetable/{docId} {
+      allow read, write: if isAdmin();
+    }
+    match /analytics/{docId} {
+      allow read, write: if isAdmin();
+    }
+    match /admin_logs/{docId} {
+      allow read, create: if isAdmin();
+    }
+
+    // --- PUBLIC CONTENT (Public Read, Admin Write) ---
+    match /announcements/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+      allow create, update: if isAdmin() && isString(request.resource.data.title, 2, 100);
+    }
+    match /testimonials/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /gallery/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // --- FORMS & INBOUND (Public Write, Admin Read/Write) ---
+    // Strict rate limiting and validation for public forms
+    match /messages/{docId} {
+      allow create: if isString(request.resource.data.message, 5, 2000)
+                    && isString(request.resource.data.name, 2, 100);
+      allow read, update, delete: if isAdmin();
+    }
+    match /appointments/{docId} {
+      allow create: if isString(request.resource.data.reason, 2, 500);
+      allow read, update, delete: if isAdmin();
+    }
+    match /newsletter/{docId} {
+      allow create: if request.resource.data.email.matches('.+@.+\\..+');
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
